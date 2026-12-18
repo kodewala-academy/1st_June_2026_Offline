@@ -1,0 +1,59 @@
+package com.category.product.category.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.category.product.category.request.CategoryRequest;
+import com.category.product.entity.category.CategoryEntity;
+import com.category.product.entity.product.ProductEntity;
+import com.category.product.repository.category.CategoryRepo;
+import com.category.product.request.ProductRequest;
+
+@Service
+public class CategoryService {
+
+	@Autowired
+	CategoryRepo categoryRepo;
+
+	public String saveCategory(CategoryRequest categoryRequest) {
+		CategoryEntity categoryEntity = new CategoryEntity();
+
+		categoryEntity.setName(categoryRequest.getName());
+		categoryEntity.setStatus(categoryRequest.getStatus());
+		categoryEntity.setCat_desc(categoryRequest.getCat_desc());
+
+		List<ProductRequest> products = categoryRequest.getProducts();
+
+		List<ProductEntity> productForEntity = new ArrayList<ProductEntity>();
+
+		for (ProductRequest productReq : products) {
+
+			ProductEntity entity = new ProductEntity();
+
+			entity.setName(productReq.getName());
+			entity.setProd_desc(productReq.getProd_desc());
+			entity.setPrice(productReq.getPrice());
+			entity.setStatus(productReq.getStatus());
+
+			// IMPORTANT: Set the parent category
+			entity.setCategory(categoryEntity);
+
+			productForEntity.add(entity);
+		}
+
+		categoryEntity.setProducts(productForEntity);
+
+		CategoryEntity response = categoryRepo.save(categoryEntity);
+		String message = null;
+		if (response.getId() > 0) {
+			message = " category create for " + response.getProducts().size() + " product and category id is "
+					+ response.getId();
+			System.out.println(message);
+		}
+		return message;
+	}
+
+}
