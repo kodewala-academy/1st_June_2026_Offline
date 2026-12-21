@@ -1,12 +1,17 @@
 package com.category.product.repository.category;
 
+import java.util.List;
+
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 import com.category.product.entity.category.CategoryEntity;
 
 @Repository
-public interface  CategoryRepo extends CrudRepository<CategoryEntity, Long> 
-{
+public interface CategoryRepo extends CrudRepository<CategoryEntity, Long> {
+	List<CategoryEntity> findCategoriesByNameContaining(String name); // select * from Categories where name=?
 
+	@Query(value = "select * from categories where name =:name and status =:status", nativeQuery = true)
+	List<CategoryEntity> findCategoriesByNameAndStatus(String name, String status);
 }

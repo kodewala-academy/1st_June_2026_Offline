@@ -56,4 +56,28 @@ public class CategoryService {
 		return message;
 	}
 
+	public String findCategory(String name) {
+
+		List<CategoryEntity> categories = categoryRepo.findCategoriesByNameContaining(name);
+		int totalCategories = 0;
+		for (CategoryEntity categoryEntity : categories) {
+			System.out.println(categoryEntity.getId());
+			System.out.println(categoryEntity.getName());
+			totalCategories = totalCategories + 1;
+		}
+		return "Found total categories " + totalCategories;
+	}
+	
+	public String findCategoryByNameStatus(String name, String status) {
+
+		List<CategoryEntity> categories = categoryRepo.findCategoriesByNameAndStatus(name, status);
+		int totalCategories = 0;
+		for (CategoryEntity categoryEntity : categories) {
+			System.out.println(categoryEntity.getId());
+			System.out.println(categoryEntity.getName());
+			totalCategories = totalCategories + 1;
+		}
+		return "Found total categories " + totalCategories;
+	}
+
 }
