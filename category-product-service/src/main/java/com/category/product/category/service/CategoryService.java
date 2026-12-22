@@ -67,7 +67,7 @@ public class CategoryService {
 		}
 		return "Found total categories " + totalCategories;
 	}
-	
+
 	public String findCategoryByNameStatus(String name, String status) {
 
 		List<CategoryEntity> categories = categoryRepo.findCategoriesByNameAndStatus(name, status);
@@ -78,6 +78,38 @@ public class CategoryService {
 			totalCategories = totalCategories + 1;
 		}
 		return "Found total categories " + totalCategories;
+	}
+
+	public String findAllCat() {
+		String response = null;
+
+		// List<CategoryEntity> categories = (List<CategoryEntity>)
+		// categoryRepo.findAll();
+
+		List<CategoryEntity> categories = (List<CategoryEntity>) categoryRepo.findAllCategories();
+
+		if (categories.size() > 0) {
+
+			for (CategoryEntity categoryEntity : categories) {
+				long id = categoryEntity.getId();
+				String name = categoryEntity.getName();
+
+				System.out.println("=========================================");
+				System.out.println(" category id " + id + " , Category name : " + name);
+				System.out.println("=========================================");
+
+				List<ProductEntity> products = categoryEntity.getProducts();
+
+				for (ProductEntity product : products) {
+					System.out.println(" product --> " + product.getName() + " , " + product.getStatus() + " , "
+							+ product.getId());
+				}
+
+			}
+
+			response = "Found categories";
+		}
+		return response;
 	}
 
 }

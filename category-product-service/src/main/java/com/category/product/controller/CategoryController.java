@@ -31,4 +31,11 @@ public class CategoryController {
 	public String findCategories(@RequestParam("name") String name, @RequestParam("status") String status) {
 		return categoryService.findCategoryByNameStatus(name, status);
 	}
+
+	@GetMapping("getAllCat")
+	public String getAllCategories() 
+	{
+		return categoryService.findAllCat();
+	}
+
 }

@@ -14,4 +14,9 @@ public interface CategoryRepo extends CrudRepository<CategoryEntity, Long> {
 
 	@Query(value = "select * from categories where name =:name and status =:status", nativeQuery = true)
 	List<CategoryEntity> findCategoriesByNameAndStatus(String name, String status);
+
+	 // //	@EntityGraph(attributePaths = { "products" })
+	
+	@Query(value = "select c from CategoryEntity c JOIN FETCH c.products")
+	public List<CategoryEntity> findAllCategories();
 }
