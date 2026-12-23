@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.category.product.category.request.CategoryRequest;
 import com.category.product.entity.category.CategoryEntity;
 import com.category.product.entity.product.ProductEntity;
+import com.category.product.exception.CategoryNotFoundException;
 import com.category.product.repository.category.CategoryRepo;
 import com.category.product.request.ProductRequest;
 
@@ -59,7 +60,7 @@ public class CategoryService {
 		return message;
 	}
 
-	public String findCategory(String name) {
+	public String findCategory(String name) throws CategoryNotFoundException {
 
 		List<CategoryEntity> categories = categoryRepo.findCategoriesByNameContaining(name);
 		int totalCategories = 0;
@@ -68,6 +69,12 @@ public class CategoryService {
 			System.out.println(categoryEntity.getName());
 			totalCategories = totalCategories + 1;
 		}
+		
+		if(totalCategories ==0)
+		{
+			 throw new CategoryNotFoundException(" Category not found : "+name);
+		}
+		
 		return "Found total categories " + totalCategories;
 	}
 

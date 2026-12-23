@@ -44,5 +44,6 @@ public class CategoryController {
 		return categoryService.findAllCategories(pageNumber, pageSize);
 	}
 	
+	
 
 }
