@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.category.product.category.request.CategoryRequest;
@@ -110,6 +113,19 @@ public class CategoryService {
 			response = "Found categories";
 		}
 		return response;
+	}
+
+	public String findAllCategories(int pageNumber, int pageSize) {
+		Pageable pageable = PageRequest.of(pageNumber, pageSize);
+
+		Page<CategoryEntity> result = categoryRepo.findAll(pageable);
+
+		for (CategoryEntity categoryEntity : result) {
+			System.out.println(
+					categoryEntity.getId() + " , " + categoryEntity.getName() + " , " + categoryEntity.getStatus());
+		}
+
+		return " received data";
 	}
 
 }

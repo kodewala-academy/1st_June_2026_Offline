@@ -37,5 +37,12 @@ public class CategoryController {
 	{
 		return categoryService.findAllCat();
 	}
+	
+	@GetMapping("getAllCat_V1") 
+	public String getAllCategoriesByPages(@RequestParam int pageNumber, @RequestParam int pageSize) 
+	{
+		return categoryService.findAllCategories(pageNumber, pageSize);
+	}
+	
 
 }
